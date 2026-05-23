@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Evidência 360 — Modelo Integrado de Qualidade, Tecnologia e Rastreabilidade Operacional. Transformando controle improvisado em gestão baseada em evidências.">
+    <meta name="keywords" content="gestão da qualidade, rastreabilidade, indicadores, evidências, melhoria contínua, PDCA, processos">
+    <meta name="author" content="Robson Oliveira">
+    <title>Evidência 360 — Modelo Integrado de Qualidade, Tecnologia e Rastreabilidade</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress">
+        <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 60 60" width="42" height="42">
+                    <defs>
+                        <linearGradient id="logoGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#14b8a6"/>
+                            <stop offset="50%" style="stop-color:#0d9488"/>
+                            <stop offset="100%" style="stop-color:#d4a843"/>
+                        </linearGradient>
+                        <linearGradient id="logoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#22c55e"/>
+                            <stop offset="100%" style="stop-color:#14b8a6"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="30" cy="30" r="28" fill="none" stroke="url(#logoGrad1)" stroke-width="3"/>
+                    <circle cx="30" cy="30" r="20" fill="none" stroke="url(#logoGrad2)" stroke-width="2" stroke-dasharray="8 4"/>
+                    <circle cx="30" cy="30" r="6" fill="url(#logoGrad1)"/>
+                    <circle cx="30" cy="6" r="3" fill="#d4a843"/>
+                    <circle cx="51" cy="20" r="3" fill="#14b8a6"/>
+                    <circle cx="51" cy="40" r="3" fill="#22c55e"/>
+                    <circle cx="30" cy="54" r="3" fill="#0d9488"/>
+                    <circle cx="9" cy="40" r="3" fill="#d4a843"/>
+                    <circle cx="9" cy="20" r="3" fill="#14b8a6"/>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <span class="logo-title">EVIDÊNCIA</span>
+                <span class="logo-number">360</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#hero" class="nav-link active" data-section="hero"><i class="fas fa-chart-line"></i> Visão Geral</a></li>
+                <li><a href="#problema" class="nav-link" data-section="problema"><i class="fas fa-exclamation-triangle"></i> O Problema</a></li>
+                <li><a href="#solucao" class="nav-link" data-section="solucao"><i class="fas fa-lightbulb"></i> A Solução</a></li>
+                <li><a href="#pilares" class="nav-link" data-section="pilares"><i class="fas fa-columns"></i> Pilares</a></li>
+                <li><a href="#dashboard" class="nav-link" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#metodologia" class="nav-link" data-section="metodologia"><i class="fas fa-project-diagram"></i> Metodologia</a></li>
+                <li><a href="#antes-depois" class="nav-link" data-section="antes-depois"><i class="fas fa-exchange-alt"></i> Antes e Depois</a></li>
+                <li><a href="#entregaveis" class="nav-link" data-section="entregaveis"><i class="fas fa-clipboard-check"></i> Entregáveis</a></li>
+                <li><a href="#aplicacoes" class="nav-link" data-section="aplicacoes"><i class="fas fa-building"></i> Aplicações</a></li>
+                <li><a href="#contato" class="nav-link" data-section="contato"><i class="fas fa-envelope"></i> Contato</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">RO</div>
+            <div class="user-info">
+                <span class="user-name">Robson Oliveira</span>
+                <span class="user-role">Gerente do Projeto</span>
+            </div>
+            <i class="fas fa-chevron-right user-arrow"></i>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content" id="mainContent">
+
+        <!-- ===== SECTION 1: HERO ===== -->
+        <section class="section hero-section" id="hero">
+            <div class="hero-decorations">
+                <div class="hero-circle hero-circle-1"></div>
+                <div class="hero-circle hero-circle-2"></div>
+                <div class="hero-circle hero-circle-3"></div>
+                <div class="hero-grid-bg"></div>
+            </div>
+
+            <div class="hero-content">
+                <div class="hero-top">
+                    <div class="hero-main">
+                        <span class="hero-badge animate-on-scroll">
+                            <i class="fas fa-rocket"></i> PROJETO
+                        </span>
+                        <h1 class="hero-title animate-on-scroll" data-delay="100">
+                            EVIDÊNCIA <span class="text-gradient">360</span>
+                        </h1>
+                        <p class="hero-subtitle animate-on-scroll" data-delay="200">
+                            Modelo Integrado de Qualidade, Tecnologia e Rastreabilidade Operacional
+                        </p>
+                        <p class="hero-tagline animate-on-scroll" data-delay="300">
+                            <em>Transformando controle improvisado em gestão baseada em evidências.</em>
+                        </p>
+                        <div class="hero-buttons animate-on-scroll" data-delay="400">
+                            <a href="#pilares" class="btn btn-primary"><i class="fas fa-compass"></i> Explorar o modelo</a>
+                            <a href="#metodologia" class="btn btn-secondary"><i class="fas fa-route"></i> Ver metodologia</a>
+                            <a href="#entregaveis" class="btn btn-secondary"><i class="fas fa-box-open"></i> Conhecer os entregáveis</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-quote-block animate-on-scroll" data-delay="300">
+                        <div class="quote-marks">"</div>
+                        <blockquote class="hero-quote">
+                            <p><em>Qualidade sem dados vira intenção.</em></p>
+                            <p><em>Tecnologia sem processo vira ferramenta solta.</em></p>
+                            <p><strong>Mas quando as duas caminham juntas,<br>a gestão se torna mais inteligente.</strong></p>
+                        </blockquote>
+                        <div class="quote-marks quote-marks-end">"</div>
+                        <div class="hero-timestamp">
+                            <i class="fas fa-clock"></i> Última atualização:<br>23/05/2026 09:45
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Metric Cards -->
+                <div class="hero-metrics animate-on-scroll" data-delay="500">
+                    <div class="metric-card metric-teal">
+                        <div class="metric-info">
+                            <span class="metric-label">PROCESSOS ATIVOS</span>
+                            <span class="metric-value counter" data-target="24">0</span>
+                            <span class="metric-trend trend-up"><i class="fas fa-arrow-up"></i> +12% vs mês anterior</span>
+                        </div>
+                        <div class="metric-icon-wrap">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+
+                    <div class="metric-card metric-green">
+                        <div class="metric-info">
+                            <span class="metric-label">CONFORMIDADE</span>
+                            <span class="metric-value"><span class="counter" data-target="87">0</span><span class="metric-suffix">%</span></span>
+                            <span class="metric-trend trend-up"><i class="fas fa-arrow-up"></i> +8% vs mês anterior</span>
+                        </div>
+                        <div class="metric-icon-wrap">
+                            <div class="mini-donut" data-value="87"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card metric-orange">
+                        <div class="metric-info">
+                            <span class="metric-label">NÃO CONFORMIDADES</span>
+                            <span class="metric-value">0<span class="counter" data-target="7">0</span></span>
+                            <span class="metric-trend trend-down-good"><i class="fas fa-arrow-down"></i> -22% vs mês anterior</span>
+                        </div>
+                        <div class="metric-icon-wrap">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+
+                    <div class="metric-card metric-gold">
+                        <div class="metric-info">
+                            <span class="metric-label">AÇÕES EM ANDAMENTO</span>
+                            <span class="metric-value counter" data-target="15">0</span>
+                            <span class="metric-trend trend-up"><i class="fas fa-arrow-up"></i> +5% vs mês anterior</span>
+                        </div>
+                        <div class="metric-icon-wrap">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                    </div>
+
+                    <div class="metric-card metric-blue">
+                        <div class="metric-info">
+                            <span class="metric-label">AÇÕES CONCLUÍDAS</span>
+                            <span class="metric-value counter" data-target="32">0</span>
+                            <span class="metric-trend trend-up"><i class="fas fa-arrow-up"></i> +20% vs mês anterior</span>
+                        </div>
+                        <div class="metric-icon-wrap">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 2: O PROBLEMA ===== -->
+        <section class="section" id="problema">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-badge"><i class="fas fa-exclamation-circle"></i> DIAGNÓSTICO</span>
+                    <h2 class="section-title">O problema não é falta de esforço.<br><span class="text-gradient">É falta de método, dados e rastreabilidade.</span></h2>
+                    <p class="section-subtitle">Muitas organizações trabalham intensamente, mas não conseguem medir, comprovar e melhorar seus resultados porque ainda dependem de informações espalhadas, controles manuais, planilhas desatualizadas, mensagens de WhatsApp e decisões tomadas por urgência.</p>
+                </div>
+
+                <div class="grid-4 problem-grid">
+                    <div class="problem-card animate-on-scroll" data-delay="0">
+                        <div class="problem-icon"><i class="fas fa-redo-alt"></i></div>
+                        <h4>Retrabalho constante</h4>
+                        <p>Processos repetidos por falhas que poderiam ser evitadas com padronização.</p>
+                    </div>
+                    <div class="problem-card animate-on-scroll" data-delay="100">
+                        <div class="problem-icon"><i class="fas fa-comments"></i></div>
+                        <h4>Falhas de comunicação</h4>
+                        <p>Informações perdidas entre equipes e canais informais.</p>
+                    </div>
+                    <div class="problem-card animate-on-scroll" data-delay="200">
+                        <div class="problem-icon"><i class="fas fa-chart-bar"></i></div>
+                        <h4>Ausência de indicadores</h4>
+                        <p>Sem métricas confiáveis para medir desempenho real.</p>
+                    </div>
+                    <div class="problem-card animate-on-scroll" data-delay="300">
+                        <div class="problem-icon"><i class="fas fa-dice"></i></div>
+                        <h4>Decisões sem base em dados</h4>
+                        <p>Escolhas baseadas em intuição e urgência, não em evidências.</p>
+                    </div>
+                    <div class="problem-card animate-on-scroll" data-delay="400">
+                        <div class="problem-icon"><i class="fas fa-history"></i></div>
+                        <h4>Perda de histórico</h4>
+                        <p>Sem registros acessíveis para consultar o que foi feito.</p>
+                    </div>
+                    <div class="problem-card animate-on-scroll" data-delay="500">
+                        <div class="problem-icon"><i class="fas fa-random"></i></div>
+                        <h4>Falta de padronização</h4>
+                        <p>Cada pessoa faz de um jeito, sem referência comum.</p>
+                    </div>
+                    <div class="problem-card animate-on-scroll" data-delay="600">
+                        <div class="problem-icon"><i class="fas fa-tachometer-alt"></i></div>
+                        <h4>Baixa eficiência operacional</h4>
+                        <p>Tempo e recursos desperdiçados em tarefas sem método.</p>
+                    </div>
+                    <div class="problem-card animate-on-scroll" data-delay="700">
+                        <div class="problem-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4>Dificuldade para comprovar</h4>
+                        <p>Resultados sem evidências documentadas e rastreáveis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 3: A SOLUÇÃO ===== -->
+        <section class="section" id="solucao">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-badge section-badge-teal"><i class="fas fa-lightbulb"></i> SOLUÇÃO</span>
+                    <h2 class="section-title">Transformar processos soltos em<br><span class="text-accent">gestão baseada em evidências.</span></h2>
+                    <p class="section-subtitle">O Evidência 360 integra Gestão da Qualidade e Gestão da Tecnologia da Informação para mapear processos, padronizar fluxos, definir indicadores, registrar evidências e apoiar decisões com dados confiáveis.</p>
+                </div>
+
+                <!-- Journey Flow -->
+                <div class="journey-flow animate-on-scroll" data-delay="200">
+                    <div class="journey-step" data-delay="0">
+                        <div class="journey-icon"><i class="fas fa-search"></i></div>
+                        <span class="journey-label">Diagnóstico</span>
+                    </div>
+                    <div class="journey-arrow"><i class="fas fa-chevron-right"></i></div>
+                    <div class="journey-step" data-delay="100">
+                        <div class="journey-icon"><i class="fas fa-sitemap"></i></div>
+                        <span class="journey-label">Padronização</span>
+                    </div>
+                    <div class="journey-arrow"><i class="fas fa-chevron-right"></i></div>
+                    <div class="journey-step" data-delay="200">
+                        <div class="journey-icon"><i class="fas fa-chart-pie"></i></div>
+                        <span class="journey-label">Indicadores</span>
+                    </div>
+                    <div class="journey-arrow"><i class="fas fa-chevron-right"></i></div>
+                    <div class="journey-step" data-delay="300">
+                        <div class="journey-icon"><i class="fas fa-laptop-code"></i></div>
+                        <span class="journey-label">Tecnologia</span>
+                    </div>
+                    <div class="journey-arrow"><i class="fas fa-chevron-right"></i></div>
+                    <div class="journey-step" data-delay="400">
+                        <div class="journey-icon"><i class="fas fa-brain"></i></div>
+                        <span class="journey-label">Decisão</span>
+                    </div>
+                    <div class="journey-arrow"><i class="fas fa-chevron-right"></i></div>
+                    <div class="journey-step" data-delay="500">
+                        <div class="journey-icon"><i class="fas fa-sync-alt"></i></div>
+                        <span class="journey-label">Melhoria Contínua</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 4: OS 5 PILARES ===== -->
+        <section class="section" id="pilares">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-badge section-badge-gold"><i class="fas fa-columns"></i> ESTRUTURA</span>
+                    <h2 class="section-title">Os 5 Pilares do <span class="text-gradient">Modelo</span></h2>
+                    <p class="section-subtitle">Uma estrutura integrada que transforma a gestão operacional em todas as suas dimensões.</p>
+                </div>
+
+                <!-- Pillar Tabs -->
+                <div class="pillar-tabs animate-on-scroll" data-delay="200">
+                    <button class="pillar-tab active" data-pillar="1">
+                        <span class="tab-number">01</span>
+                        <span class="tab-label">Diagnóstico</span>
+                    </button>
+                    <button class="pillar-tab" data-pillar="2">
+                        <span class="tab-number">02</span>
+                        <span class="tab-label">Padronização</span>
+                    </button>
+                    <button class="pillar-tab" data-pillar="3">
+                        <span class="tab-number">03</span>
+                        <span class="tab-label">Indicadores</span>
+                    </button>
+                    <button class="pillar-tab" data-pillar="4">
+                        <span class="tab-number">04</span>
+                        <span class="tab-label">Tecnologia</span>
+                    </button>
+                    <button class="pillar-tab" data-pillar="5">
+                        <span class="tab-number">05</span>
+                        <span class="tab-label">Decisão</span>
+                    </button>
+                </div>
+
+                <!-- Pillar Panels -->
+                <div class="pillar-panels">
+                    <div class="pillar-panel active" data-pillar="1">
+                        <div class="pillar-panel-inner">
+                            <div class="pillar-panel-content">
+                                <div class="pillar-number-large">01</div>
+                                <h3>Diagnóstico dos Processos</h3>
+                                <p>Entender como os processos acontecem na prática, identificar gargalos, retrabalhos, falhas de comunicação e pontos sem padronização.</p>
+                                <p>Nesta etapa, realizamos um mapeamento detalhado de como as atividades são executadas no dia a dia, identificando pontos críticos que precisam de intervenção e oportunidades de melhoria que trarão resultados rápidos.</p>
+                                <div class="pillar-deliverable">
+                                    <i class="fas fa-box-open"></i>
+                                    <div>
+                                        <strong>Entregável:</strong>
+                                        <span>Mapa inicial dos processos e principais pontos de melhoria.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pillar-panel-visual">
+                                <div class="pillar-visual-icon">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                                <div class="pillar-visual-stats">
+                                    <div class="pv-stat"><span class="pv-stat-value">24</span><span class="pv-stat-label">Processos mapeados</span></div>
+                                    <div class="pv-stat"><span class="pv-stat-value">8</span><span class="pv-stat-label">Gargalos identificados</span></div>
+                                    <div class="pv-stat"><span class="pv-stat-value">15</span><span class="pv-stat-label">Melhorias propostas</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pillar-panel" data-pillar="2">
+                        <div class="pillar-panel-inner">
+                            <div class="pillar-panel-content">
+                                <div class="pillar-number-large">02</div>
+                                <h3>Padronização dos Fluxos</h3>
+                                <p>Organizar os processos com fluxogramas, checklists, matriz de responsabilidades, controle de não conformidades, plano de ação e ciclo PDCA.</p>
+                                <p>A padronização garante que cada atividade tenha uma referência clara de como deve ser executada, reduzindo variabilidade e aumentando a previsibilidade dos resultados.</p>
+                                <div class="pillar-deliverable">
+                                    <i class="fas fa-box-open"></i>
+                                    <div>
+                                        <strong>Entregável:</strong>
+                                        <span>Fluxos padronizados, checklists operacionais e plano de ação.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pillar-panel-visual">
+                                <div class="pillar-visual-icon">
+                                    <i class="fas fa-sitemap"></i>
+                                </div>
+                                <div class="pillar-visual-stats">
+                                    <div class="pv-stat"><span class="pv-stat-value">12</span><span class="pv-stat-label">Fluxos padronizados</span></div>
+                                    <div class="pv-stat"><span class="pv-stat-value">18</span><span class="pv-stat-label">Checklists criados</span></div>
+                                    <div class="pv-stat"><span class="pv-stat-value">6</span><span class="pv-stat-label">Matrizes RACI</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pillar-panel" data-pillar="3">
+                        <div class="pillar-panel-inner">
+                            <div class="pillar-panel-content">
+                                <div class="pillar-number-large">03</div>
+                                <h3>Indicadores de Qualidade</h3>
+                                <p>Criar métricas simples e objetivas para acompanhar desempenho, prazos, não conformidades, produtividade, retrabalho e satisfação dos usuários.</p>
+                                <p>Os indicadores permitem transformar percepções em dados concretos, possibilitando decisões mais inteligentes e acompanhamento contínuo da evolução.</p>
+                                <div class="pillar-deliverable">
+                                    <i class="fas fa-box-open"></i>
+                                    <div>
+                                        <strong>Entregável:</strong>
+                                        <span>Painel de indicadores com métricas acompanháveis.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pillar-panel-visual">
+                                <div class="pillar-visual-icon">
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                                <div class="pillar-visual-stats">
+                                    <div class="pv-stat"><span class="pv-stat-value">87%</span><span class="pv-stat-label">Conformidade</span></div>
+                                    <div class="pv-stat"><span class="pv-stat-value">91%</span><span class="pv-stat-label">Rastreabilidade</span></div>
+                                    <div class="pv-stat"><span class="pv-stat-value">8%</span><span class="pv-stat-label">Retrabalho</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pillar-panel" data-pillar="4">
+                        <div class="pillar-panel-inner">
+                            <div class="pillar-panel-content">
+                                <div class="pillar-number-large">04</div>
+                                <h3>Tecnologia e Rastreabilidade</h3>
+                                <p>Usar ferramentas digitais para registrar informações, organizar dados, gerar histórico, acompanhar responsáveis, status, prazos e evidências.</p>
+                                <p>A tecnologia é o meio que permite transformar processos manuais em fluxos digitais rastreáveis, garantindo que cada ação tenha registro, responsável e prazo definido.</p>
+                                <div class="pillar-deliverable">
+                                    <i class="fas fa-box-open"></i>
+                                    <div>
+                                        <strong>Entregável:</strong>
+                                        <span>Modelo digital de acompanhamento com registros, filtros, responsáveis, status e evidências.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pillar-panel-visual">
+                                <div class="pillar-visual-icon">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div class="pillar-visual-stats">
+                                    <div class="pv-stat"><span class="pv-stat-value">128</span><span class="pv-stat-label">Evidências registradas</span></div>
+                                    <div class="pv-stat"><span class="pv-stat-value">100%</span><span class="pv-stat-label">Rastreável</span></div>
+                                    <div class="pv-stat"><span class="pv-stat-value">3</span><span class="pv-stat-label">Ferramentas integradas</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pillar-panel" data-pillar="5">
+                        <div class="pillar-panel-inner">
+                            <div class="pillar-panel-content">
+                                <div class="pillar-number-large">05</div>
+                                <h3>Decisão Baseada em Evidências</h3>
+                                <p>Transformar dados registrados em informações úteis para tomada de decisão, melhoria contínua e controle operacional.</p>
+                                <p>A partir dos dados coletados e organizados, geramos relatórios gerenciais que mostram onde estão os problemas, o que melhorou e quais ações priorizar para evolução contínua.</p>
+                                <div class="pillar-deliverable">
+                                    <i class="fas fa-box-open"></i>
+                                    <div>
+                                        <strong>Entregável:</strong>
+                                        <span>Relatório gerencial com análise, recomendações e plano de melhoria.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pillar-panel-visual">
+                                <div class="pillar-visual-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="pillar-visual-stats">
+                                    <div class="pv-stat"><span class="pv-stat-value">4</span><span class="pv-stat-label">Relatórios gerados</span></div>
+                                    <div class="pv-stat"><span class="pv-stat-value">32</span><span class="pv-stat-label">Ações concluídas</span></div>
+                                    <div class="pv-stat"><span class="pv-stat-value">↑ 23%</span><span class="pv-stat-label">Melhoria geral</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 5: DASHBOARD ===== -->
+        <section class="section section-dashboard" id="dashboard">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-badge section-badge-teal"><i class="fas fa-tachometer-alt"></i> PAINEL</span>
+                    <h2 class="section-title">Dashboard de <span class="text-accent">Indicadores</span></h2>
+                    <p class="section-subtitle">Visão gerencial do projeto com métricas de acompanhamento em tempo real.</p>
+                </div>
+
+                <!-- Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Chart 1: Performance Indicators -->
+                    <div class="chart-card chart-card-wide animate-on-scroll" data-delay="0">
+                        <div class="chart-header">
+                            <h4><i class="fas fa-chart-bar"></i> INDICADORES DE DESEMPENHO</h4>
+                            <div class="chart-filter">
+                                <span class="filter-active">Mês Atual</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-dot legend-dot-teal"></span> Resultado Atual</span>
+                            <span class="legend-item"><span class="legend-dot legend-dot-muted"></span> Meta</span>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Process Status -->
+                    <div class="chart-card animate-on-scroll" data-delay="100">
+                        <div class="chart-header">
+                            <h4><i class="fas fa-circle-notch"></i> STATUS DOS PROCESSOS</h4>
+                        </div>
+                        <div class="chart-body chart-body-donut">
+                            <canvas id="processStatusChart"></canvas>
+                            <div class="donut-center-text">
+                                <span class="donut-value counter" data-target="24">0</span>
+                                <span class="donut-label">Total</span>
+                            </div>
+                        </div>
+                        <div class="donut-legend">
+                            <div class="donut-legend-item"><span class="dot dot-green"></span> Concluídos <strong>10 (41,7%)</strong></div>
+                            <div class="donut-legend-item"><span class="dot dot-teal"></span> Em Andamento <strong>9 (37,5%)</strong></div>
+                            <div class="donut-legend-item"><span class="dot dot-gold"></span> Pendentes <strong>3 (12,5%)</strong></div>
+                            <div class="donut-legend-item"><span class="dot dot-red"></span> Atrasados <strong>2 (8,3%)</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Top 5 Delays -->
+                    <div class="chart-card animate-on-scroll" data-delay="200">
+                        <div class="chart-header">
+                            <h4><i class="fas fa-clock"></i> TOP 5 PROCESSOS COM MAIOR ATRASO</h4>
+                        </div>
+                        <div class="chart-body delay-list">
+                            <div class="delay-item">
+                                <span class="delay-name">Atendimento ao Cliente</span>
+                                <div class="delay-bar-wrap">
+                                    <div class="delay-bar" style="--delay-width: 100%">
+                                        <div class="delay-bar-fill progress-bar-fill" data-width="100%"></div>
+                                    </div>
+                                    <span class="delay-days">7 dias</span>
+                                </div>
+                            </div>
+                            <div class="delay-item">
+                                <span class="delay-name">Gestão de Contratos</span>
+                                <div class="delay-bar-wrap">
+                                    <div class="delay-bar">
+                                        <div class="delay-bar-fill progress-bar-fill" data-width="71%"></div>
+                                    </div>
+                                    <span class="delay-days">5 dias</span>
+                                </div>
+                            </div>
+                            <div class="delay-item">
+                                <span class="delay-name">Compras e Fornecedores</span>
+                                <div class="delay-bar-wrap">
+                                    <div class="delay-bar">
+                                        <div class="delay-bar-fill progress-bar-fill" data-width="57%"></div>
+                                    </div>
+                                    <span class="delay-days">4 dias</span>
+                                </div>
+                            </div>
+                            <div class="delay-item">
+                                <span class="delay-name">Fluxo de Aprovação</span>
+                                <div class="delay-bar-wrap">
+                                    <div class="delay-bar">
+                                        <div class="delay-bar-fill progress-bar-fill" data-width="43%"></div>
+                                    </div>
+                                    <span class="delay-days">3 dias</span>
+                                </div>
+                            </div>
+                            <div class="delay-item">
+                                <span class="delay-name">Onboarding de Clientes</span>
+                                <div class="delay-bar-wrap">
+                                    <div class="delay-bar">
+                                        <div class="delay-bar-fill progress-bar-fill" data-width="29%"></div>
+                                    </div>
+                                    <span class="delay-days">2 dias</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart 3: Non-Conformities -->
+                    <div class="chart-card animate-on-scroll" data-delay="300">
+                        <div class="chart-header">
+                            <h4><i class="fas fa-exclamation-circle"></i> NÃO CONFORMIDADES</h4>
+                            <div class="chart-filter">
+                                <span class="filter-active">Últimos 6 meses</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="nonConformitiesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 4: Action Plan -->
+                    <div class="chart-card animate-on-scroll" data-delay="400">
+                        <div class="chart-header">
+                            <h4><i class="fas fa-tasks"></i> PLANO DE AÇÃO</h4>
+                            <div class="chart-filter">
+                                <span class="filter-active">Todas</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="chart-body chart-body-donut">
+                            <canvas id="actionPlanChart"></canvas>
+                            <div class="donut-center-text">
+                                <span class="donut-value counter" data-target="15">0</span>
+                                <span class="donut-label">Total</span>
+                            </div>
+                        </div>
+                        <div class="donut-legend">
+                            <div class="donut-legend-item"><span class="dot dot-teal"></span> Em Andamento <strong>7 (46,7%)</strong></div>
+                            <div class="donut-legend-item"><span class="dot dot-gold"></span> Pendente <strong>5 (33,3%)</strong></div>
+                            <div class="donut-legend-item"><span class="dot dot-green"></span> Concluída <strong>3 (20,0%)</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Evidence Card -->
+                    <div class="chart-card animate-on-scroll" data-delay="500">
+                        <div class="chart-header">
+                            <h4><i class="fas fa-folder-open"></i> EVIDÊNCIAS REGISTRADAS</h4>
+                        </div>
+                        <div class="chart-body evidence-body">
+                            <div class="evidence-total">
+                                <span class="evidence-number counter" data-target="128">0</span>
+                                <span class="evidence-label">Total de Evidências</span>
+                            </div>
+                            <div class="evidence-types">
+                                <div class="evidence-type">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span class="evidence-type-label">Documentos</span>
+                                    <span class="evidence-type-value counter" data-target="62">0</span>
+                                </div>
+                                <div class="evidence-type">
+                                    <i class="fas fa-image"></i>
+                                    <span class="evidence-type-label">Imagens</span>
+                                    <span class="evidence-type-value counter" data-target="38">0</span>
+                                </div>
+                                <div class="evidence-type">
+                                    <i class="fas fa-database"></i>
+                                    <span class="evidence-type-label">Registros</span>
+                                    <span class="evidence-type-value counter" data-target="28">0</span>
+                                </div>
+                            </div>
+                            <div class="evidence-footer">
+                                <i class="fas fa-clock"></i> Última evidência registrada: 23/05/2026 09:30
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Process Flow -->
+                <div class="process-flow-section animate-on-scroll" data-delay="300">
+                    <h4 class="process-flow-title"><i class="fas fa-stream"></i> FLUXO DE PROCESSOS PRINCIPAIS</h4>
+                    <div class="process-flow">
+                        <div class="process-step">
+                            <span class="process-step-number">01</span>
+                            <span class="process-step-label">Entrada da<br>Demanda</span>
+                        </div>
+                        <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="process-step">
+                            <span class="process-step-number">02</span>
+                            <span class="process-step-label">Análise e<br>Planejamento</span>
+                        </div>
+                        <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="process-step">
+                            <span class="process-step-number">03</span>
+                            <span class="process-step-label">Execução</span>
+                        </div>
+                        <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="process-step process-step-highlight">
+                            <span class="process-step-number">04</span>
+                            <span class="process-step-label">Verificação</span>
+                        </div>
+                        <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="process-step">
+                            <span class="process-step-number">05</span>
+                            <span class="process-step-label">Registro de<br>Evidências</span>
+                        </div>
+                        <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="process-step">
+                            <span class="process-step-number">06</span>
+                            <span class="process-step-label">Conclusão</span>
+                        </div>
+                    </div>
+                    <div class="process-flow-footer">
+                        Baseado em: <strong>ISO 9001</strong> | <strong>ITIL</strong> | <strong>LGPD</strong> | <strong>Melhoria Contínua (PDCA)</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 6: METODOLOGIA ===== -->
+        <section class="section" id="metodologia">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-badge section-badge-gold"><i class="fas fa-route"></i> METODOLOGIA</span>
+                    <h2 class="section-title">6 Etapas para <span class="text-gradient">Transformar a Gestão</span></h2>
+                    <p class="section-subtitle">Uma metodologia prática e sequencial para sair do improviso e alcançar a gestão baseada em evidências.</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-line"></div>
+
+                    <div class="timeline-step animate-on-scroll" data-delay="0">
+                        <div class="timeline-marker">
+                            <span class="timeline-number">1</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="timeline-title">Levantar</h4>
+                            <p>Entender a realidade da organização. Mapear processos, identificar problemas e oportunidades.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step animate-on-scroll" data-delay="100">
+                        <div class="timeline-marker">
+                            <span class="timeline-number">2</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="timeline-title">Organizar</h4>
+                            <p>Padronizar fluxos, responsabilidades e documentos. Criar referências claras para cada processo.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step animate-on-scroll" data-delay="200">
+                        <div class="timeline-marker">
+                            <span class="timeline-number">3</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="timeline-title">Medir</h4>
+                            <p>Criar indicadores de qualidade e desempenho. Transformar percepções em métricas objetivas.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step animate-on-scroll" data-delay="300">
+                        <div class="timeline-marker">
+                            <span class="timeline-number">4</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="timeline-title">Registrar</h4>
+                            <p>Usar ferramentas digitais para gerar evidências. Documentar cada ação com rastreabilidade.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step animate-on-scroll" data-delay="400">
+                        <div class="timeline-marker">
+                            <span class="timeline-number">5</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="timeline-title">Analisar</h4>
+                            <p>Transformar dados em informações úteis. Gerar relatórios gerenciais e insights.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step animate-on-scroll" data-delay="500">
+                        <div class="timeline-marker">
+                            <span class="timeline-number">6</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="timeline-title">Melhorar</h4>
+                            <p>Criar planos de ação e acompanhar a evolução. Ciclo contínuo de aperfeiçoamento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 7: ANTES E DEPOIS ===== -->
+        <section class="section" id="antes-depois">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-badge"><i class="fas fa-exchange-alt"></i> TRANSFORMAÇÃO</span>
+                    <h2 class="section-title">Do improviso à <span class="text-gradient">gestão inteligente</span></h2>
+                    <p class="section-subtitle">Compare o cenário atual das organizações sem método com o resultado após a aplicação do modelo Evidência 360.</p>
+                </div>
+
+                <div class="comparison animate-on-scroll" data-delay="200">
+                    <!-- BEFORE -->
+                    <div class="comparison-card comparison-before">
+                        <div class="comparison-header comparison-header-before">
+                            <i class="fas fa-times-circle"></i>
+                            <h3>ANTES</h3>
+                        </div>
+                        <p class="comparison-quote">"Alguém sabe como está isso?"</p>
+                        <ul class="comparison-list">
+                            <li><i class="fas fa-times"></i> WhatsApp como controle</li>
+                            <li><i class="fas fa-times"></i> Planilhas soltas</li>
+                            <li><i class="fas fa-times"></i> Anotações manuais</li>
+                            <li><i class="fas fa-times"></i> Sem histórico</li>
+                            <li><i class="fas fa-times"></i> Sem evidências</li>
+                            <li><i class="fas fa-times"></i> Decisões por urgência</li>
+                        </ul>
+                    </div>
+
+                    <!-- Arrow -->
+                    <div class="comparison-arrow">
+                        <div class="comparison-arrow-circle">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <!-- AFTER -->
+                    <div class="comparison-card comparison-after">
+                        <div class="comparison-header comparison-header-after">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>DEPOIS</h3>
+                        </div>
+                        <p class="comparison-quote">"O que os dados mostram sobre isso?"</p>
+                        <ul class="comparison-list">
+                            <li><i class="fas fa-check"></i> Cadastro organizado das demandas</li>
+                            <li><i class="fas fa-check"></i> Responsável por etapa</li>
+                            <li><i class="fas fa-check"></i> Prazo e status definidos</li>
+                            <li><i class="fas fa-check"></i> Registro de evidências</li>
+                            <li><i class="fas fa-check"></i> Indicadores de acompanhamento</li>
+                            <li><i class="fas fa-check"></i> Painel visual de resultados</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 8: ENTREGÁVEIS ===== -->
+        <section class="section" id="entregaveis">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-badge section-badge-gold"><i class="fas fa-clipboard-check"></i> RESULTADOS</span>
+                    <h2 class="section-title">11 Entregáveis do <span class="text-gradient">Modelo</span></h2>
+                    <p class="section-subtitle">Cada entregável é um componente prático que pode ser aplicado imediatamente na organização.</p>
+                </div>
+
+                <div class="deliverables-grid">
+                    <div class="deliverable-card animate-on-scroll" data-delay="0">
+                        <div class="deliverable-number">01</div>
+                        <h4>Diagnóstico dos processos</h4>
+                        <p>Levantamento completo da realidade operacional.</p>
+                        <div class="deliverable-icon"><i class="fas fa-search"></i></div>
+                    </div>
+                    <div class="deliverable-card animate-on-scroll" data-delay="50">
+                        <div class="deliverable-number">02</div>
+                        <h4>Mapa de fluxo operacional</h4>
+                        <p>Visualização dos processos e suas conexões.</p>
+                        <div class="deliverable-icon"><i class="fas fa-project-diagram"></i></div>
+                    </div>
+                    <div class="deliverable-card animate-on-scroll" data-delay="100">
+                        <div class="deliverable-number">03</div>
+                        <h4>Matriz de responsabilidades</h4>
+                        <p>Definição clara de quem faz o quê.</p>
+                        <div class="deliverable-icon"><i class="fas fa-users-cog"></i></div>
+                    </div>
+                    <div class="deliverable-card animate-on-scroll" data-delay="150">
+                        <div class="deliverable-number">04</div>
+                        <h4>Checklist de controle</h4>
+                        <p>Verificação padronizada de cada etapa.</p>
+                        <div class="deliverable-icon"><i class="fas fa-clipboard-list"></i></div>
+                    </div>
+                    <div class="deliverable-card animate-on-scroll" data-delay="200">
+                        <div class="deliverable-number">05</div>
+                        <h4>Planilha ou sistema</h4>
+                        <p>Ferramenta digital de acompanhamento.</p>
+                        <div class="deliverable-icon"><i class="fas fa-table"></i></div>
+                    </div>
+                    <div class="deliverable-card animate-on-scroll" data-delay="250">
+                        <div class="deliverable-number">06</div>
+                        <h4>Painel de indicadores</h4>
+                        <p>Métricas de qualidade e desempenho.</p>
+                        <div class="deliverable-icon"><i class="fas fa-chart-line"></i></div>
+                    </div>
+                    <div class="deliverable-card animate-on-scroll" data-delay="300">
+                        <div class="deliverable-number">07</div>
+                        <h4>Relatório de não conformidades</h4>
+                        <p>Registro e tratamento de desvios.</p>
+                        <div class="deliverable-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    </div>
+                    <div class="deliverable-card animate-on-scroll" data-delay="350">
+                        <div class="deliverable-number">08</div>
+                        <h4>Plano de ação 5W2H</h4>
+                        <p>Ações estruturadas com prazo e responsável.</p>
+                        <div class="deliverable-icon"><i class="fas fa-tasks"></i></div>
+                    </div>
+                    <div class="deliverable-card animate-on-scroll" data-delay="400">
+                        <div class="deliverable-number">09</div>
+                        <h4>Dashboard gerencial</h4>
+                        <p>Painel visual para tomada de decisão.</p>
+                        <div class="deliverable-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    </div>
+                    <div class="deliverable-card animate-on-scroll" data-delay="450">
+                        <div class="deliverable-number">10</div>
+                        <h4>Relatório final</h4>
+                        <p>Análise completa com recomendações.</p>
+                        <div class="deliverable-icon"><i class="fas fa-file-invoice"></i></div>
+                    </div>
+                    <div class="deliverable-card deliverable-card-highlight animate-on-scroll" data-delay="500">
+                        <div class="deliverable-number">11</div>
+                        <h4>Modelo de melhoria contínua</h4>
+                        <p>Framework para evolução permanente.</p>
+                        <div class="deliverable-icon"><i class="fas fa-sync-alt"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 9: APLICAÇÕES ===== -->
+        <section class="section" id="aplicacoes">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-badge section-badge-teal"><i class="fas fa-building"></i> ABRANGÊNCIA</span>
+                    <h2 class="section-title">Onde o modelo pode ser <span class="text-accent">aplicado</span></h2>
+                    <p class="section-subtitle">O Evidência 360 é adaptável a diferentes contextos organizacionais.</p>
+                </div>
+
+                <div class="applications-grid animate-on-scroll" data-delay="200">
+                    <div class="application-card">
+                        <div class="application-icon"><i class="fas fa-store"></i></div>
+                        <span>Pequenas e médias empresas</span>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon"><i class="fas fa-hands-helping"></i></div>
+                        <span>Organizações sociais</span>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon"><i class="fas fa-palette"></i></div>
+                        <span>Projetos culturais</span>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <span>Instituições de ensino</span>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon"><i class="fas fa-stethoscope"></i></div>
+                        <span>Clínicas e prestadores de serviço</span>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon"><i class="fas fa-briefcase"></i></div>
+                        <span>Setores administrativos</span>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon"><i class="fas fa-cogs"></i></div>
+                        <span>Equipes operacionais</span>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon"><i class="fas fa-award"></i></div>
+                        <span>Áreas de qualidade</span>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon"><i class="fas fa-server"></i></div>
+                        <span>Áreas de TI</span>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon"><i class="fas fa-heart"></i></div>
+                        <span>Projetos sociais</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 10: CTA / CONTATO ===== -->
+        <section class="section section-cta" id="contato">
+            <div class="cta-decorations">
+                <div class="cta-circle cta-circle-1"></div>
+                <div class="cta-circle cta-circle-2"></div>
+            </div>
+            <div class="container">
+                <div class="cta-content animate-on-scroll">
+                    <div class="cta-badge"><i class="fas fa-star"></i></div>
+                    <h2 class="cta-title">
+                        Evidência 360 não é apenas um projeto de controle.<br>
+                        <span class="text-gradient">É um modelo para transformar dados, processos e tecnologia em decisões melhores.</span>
+                    </h2>
+
+                    <div class="cta-buttons">
+                        <a href="#hero" class="btn btn-primary btn-lg"><i class="fas fa-eye"></i> Conhecer o projeto completo</a>
+                        <a href="mailto:robson@email.com" class="btn btn-secondary btn-lg"><i class="fas fa-envelope"></i> Entrar em contato</a>
+                        <a href="#" class="btn btn-accent btn-lg"><i class="fas fa-briefcase"></i> Ver portfólio</a>
+                    </div>
+
+                    <div class="cta-signature">
+                        <div class="signature-avatar">RO</div>
+                        <div class="signature-info">
+                            <span class="signature-name">Projeto desenvolvido por <strong>Robson Oliveira</strong></span>
+                            <span class="signature-role">Estudante de Gestão da Tecnologia da Informação e Gestão da Qualidade</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer bar -->
+        <footer class="footer">
+            <div class="container footer-inner">
+                <span>© 2026 Evidência 360 — Todos os direitos reservados.</span>
+                <span>Baseado em: ISO 9001 | ITIL | LGPD | Melhoria Contínua (PDCA)</span>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
